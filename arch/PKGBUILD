@@ -1,6 +1,6 @@
 # Maintainer: CharOfString <root@charofstring.cc>
 pkgname=gxde-hardware-viewer
-pkgver=2.7.5
+pkgver=2.7.6
 pkgrel=1
 pkgdesc='Hardware information viewer for GXDE'
 arch=('any')

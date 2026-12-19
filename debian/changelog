@@ -1,4 +1,4 @@
-gxde-hardware-viewer (2.7.5) UNRELEASED; urgency=medium
+gxde-hardware-viewer (2.7.6) UNRELEASED; urgency=medium
 
   [ zeqi ]
   * 修复系统信息页中硬盘栏会显示 zram 分区的问题
@@ -17,6 +17,7 @@ gxde-hardware-viewer (2.7.5) UNRELEASED; urgency=medium
   * feat: 支持读取更细的内存信息
   * feat: 支持查看更多CPU信息
   * feat: 支持读取光驱信息
+  * fix: 修复flake wm下出现窗口外围出现一圈半透明框的问题
 
   [ CharOfString ]
   * 修改侧边栏样式
@@ -27,7 +28,7 @@ gxde-hardware-viewer (2.7.5) UNRELEASED; urgency=medium
   [ shenmo ]
   * 修复普通用户读取 CPU 频率 sysfs 权限不足导致启动失败的问题
 
- -- gfdgd_xi <3025613752@qq.com>  Sat, 31 Oct 2026 16:46:34 +0800
+ -- gfdgd_xi <3025613752@qq.com>  Sat, 19 Dec 2026 14:06:59 +0800
 
 gxde-hardware-viewer (2.6.2-2) UNRELEASED; urgency=medium
 
