@@ -111,6 +111,23 @@ def is_wayland_session() -> bool:
             return True
     except Exception:
         pass
+
+    # flakeWM/GXWM 会话下的 XWayland 客户端不一定带有 WAYLAND_DISPLAY，
+    # 需要用会话名兜底，否则仍会预留客户端阴影的透明边距。
+    session_names = " ".join(
+        os.environ.get(name, "")
+        for name in (
+            "XDG_CURRENT_DESKTOP",
+            "XDG_SESSION_DESKTOP",
+            "DESKTOP_SESSION",
+            "GDMSESSION",
+        )
+    ).lower()
+    if "wayland" in session_names or any(
+        name in session_names for name in ("flakewm", "gxwm")
+    ):
+        return True
+
     return (
         os.environ.get("XDG_SESSION_TYPE", "").lower() == "wayland"
         or bool(os.environ.get("WAYLAND_DISPLAY"))
