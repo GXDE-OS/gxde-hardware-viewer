@@ -16,5 +16,6 @@ install:
 	cp -rv gxde-hardware-viewer-helper.sh $(DESTDIR)/usr/bin/gxde-hardware-viewer-helper
 	cp -rv translations/*.qm $(DESTDIR)/usr/share/gxde-hardware-viewer/translations
 	cp -rv icons/*.svg $(DESTDIR)/usr/share/gxde-hardware-viewer/icons
+	cp -rv light.qss dark.qss $(DESTDIR)/usr/share/gxde-hardware-viewer
 	cp -rv hardware_info/*.py $(DESTDIR)/usr/share/gxde-hardware-viewer/hardware_info/
 	cp -rv gxde-logo_new.png $(DESTDIR)/usr/share/gxde-hardware-viewer

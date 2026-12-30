@@ -4,35 +4,36 @@
   <context>
     <name>AboutDialog</name>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4271" />
+      <location filename="../gxde-hardware-viewer.py" line="4728" />
       <source>About GXDE Hardware Viewer</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4352" />
+      <location filename="../gxde-hardware-viewer.py" line="4787" />
       <source>GXDE Hardware Viewer</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4358" />
+      <location filename="../gxde-hardware-viewer.py" line="4793" />
       <source>Version: </source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4493" />
-      <location filename="../gxde-hardware-viewer.py" line="4390" />
+      <location filename="../gxde-hardware-viewer.py" line="4954" />
+      <location filename="../gxde-hardware-viewer.py" line="4870" />
+      <location filename="../gxde-hardware-viewer.py" line="4826" />
       <source>Acknowledgments</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4401" />
+      <location filename="../gxde-hardware-viewer.py" line="4838" />
       <source>
         GXDE Hardware Manager is a lightweight hardware information viewer specifically designed for the GXDE desktop environment
         </source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4494" />
+      <location filename="../gxde-hardware-viewer.py" line="4955" />
       <source>Thanks to all the open source software we've used and to you who are using it now</source>
       <translation type="unfinished" />
     </message>
@@ -522,87 +523,9 @@
     </message>
   </context>
   <context>
-    <name>MemoryInfo</name>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="51" />
-      <source>Memory Modules</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="52" />
-      <source>Modules</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="53" />
-      <source>Name</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="54" />
-      <source>Vendor</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="55" />
-      <source>Size</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="56" />
-      <source>Type</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="57" />
-      <source>Speed</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="58" />
-      <source>Configured Speed</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="59" />
-      <source>Total Width</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="60" />
-      <source>Data Width</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="61" />
-      <source>Locator</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="62" />
-      <source>Serial Number</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="63" />
-      <source>Configured Voltage</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="64" />
-      <source>Maximum Voltage</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../hardware_info/memory_info.py" line="65" />
-      <source>Minimum Voltage</source>
-      <translation type="unfinished" />
-    </message>
-  </context>
-  <context>
     <name>DriverChecker</name>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4110" />
+      <location filename="../gxde-hardware-viewer.py" line="4567" />
       <source>DriverChecker error: {}</source>
       <translation type="unfinished" />
     </message>
@@ -610,788 +533,879 @@
   <context>
     <name>HardwareManager</name>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1540" />
-      <location filename="../gxde-hardware-viewer.py" line="1309" />
+      <location filename="../gxde-hardware-viewer.py" line="1805" />
+      <location filename="../gxde-hardware-viewer.py" line="1552" />
       <source>System</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1310" />
+      <location filename="../gxde-hardware-viewer.py" line="1553" />
       <source>Motherboard</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1311" />
+      <location filename="../gxde-hardware-viewer.py" line="1554" />
       <source>CPU</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1312" />
+      <location filename="../gxde-hardware-viewer.py" line="1555" />
       <source>Memory</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1313" />
+      <location filename="../gxde-hardware-viewer.py" line="1556" />
       <source>Storage</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1314" />
+      <location filename="../gxde-hardware-viewer.py" line="1557" />
       <source>Network</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1315" />
+      <location filename="../gxde-hardware-viewer.py" line="1558" />
       <source>Display</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1316" />
+      <location filename="../gxde-hardware-viewer.py" line="1559" />
       <source>Sound</source>
       <translation type="unfinished" />
     </message>
     <message>
+      <location filename="../gxde-hardware-viewer.py" line="1560" />
       <source>Camera</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1317" />
+      <location filename="../gxde-hardware-viewer.py" line="1561" />
       <source>Input Devices</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1318" />
+      <location filename="../gxde-hardware-viewer.py" line="1562" />
       <source>Optical Drive</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1319" />
+      <location filename="../gxde-hardware-viewer.py" line="1563" />
       <source>Driver Manage</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1326" />
+      <location filename="../gxde-hardware-viewer.py" line="1570" />
       <source>GXDE Hardware Manager</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1501" />
-      <location filename="../gxde-hardware-viewer.py" line="1392" />
+      <location filename="../gxde-hardware-viewer.py" line="1764" />
+      <location filename="../gxde-hardware-viewer.py" line="1639" />
       <source>Export all information to desktop</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1502" />
-      <location filename="../gxde-hardware-viewer.py" line="1394" />
+      <location filename="../gxde-hardware-viewer.py" line="1765" />
+      <location filename="../gxde-hardware-viewer.py" line="1641" />
       <source>Set Background Image</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1503" />
-      <location filename="../gxde-hardware-viewer.py" line="1396" />
+      <location filename="../gxde-hardware-viewer.py" line="1766" />
+      <location filename="../gxde-hardware-viewer.py" line="1643" />
       <source>Remove Background</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1504" />
-      <location filename="../gxde-hardware-viewer.py" line="1398" />
+      <location filename="../gxde-hardware-viewer.py" line="1646" />
+      <source>Theme</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="1651" />
+      <source>Light</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="1652" />
+      <source>Dark</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="1653" />
+      <source>Follow System</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="1767" />
+      <location filename="../gxde-hardware-viewer.py" line="1661" />
       <source>About</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1437" />
+      <location filename="../gxde-hardware-viewer.py" line="1700" />
       <source>Copy</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1539" />
+      <location filename="../gxde-hardware-viewer.py" line="1804" />
       <source>System Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1541" />
+      <location filename="../gxde-hardware-viewer.py" line="1806" />
       <source>Host Name</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1542" />
+      <location filename="../gxde-hardware-viewer.py" line="1807" />
       <source>Kernel</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1553" />
-      <location filename="../gxde-hardware-viewer.py" line="1543" />
+      <location filename="../gxde-hardware-viewer.py" line="1818" />
+      <location filename="../gxde-hardware-viewer.py" line="1808" />
       <source>Architecture</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1544" />
+      <location filename="../gxde-hardware-viewer.py" line="1809" />
       <source>Boot Time</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1551" />
+      <location filename="../gxde-hardware-viewer.py" line="1816" />
       <source>Processor Model</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1554" />
+      <location filename="../gxde-hardware-viewer.py" line="1819" />
       <source>Physical Cores</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1555" />
+      <location filename="../gxde-hardware-viewer.py" line="1820" />
       <source>Logical Cores</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1557" />
+      <location filename="../gxde-hardware-viewer.py" line="1822" />
       <source>Current Frequency</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1558" />
+      <location filename="../gxde-hardware-viewer.py" line="1823" />
       <source>Maximum Frequency</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1559" />
+      <location filename="../gxde-hardware-viewer.py" line="1824" />
       <source>Minimum Frequency</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3944" />
-      <location filename="../gxde-hardware-viewer.py" line="3913" />
-      <location filename="../gxde-hardware-viewer.py" line="3911" />
-      <location filename="../gxde-hardware-viewer.py" line="3743" />
-      <location filename="../gxde-hardware-viewer.py" line="3742" />
-      <location filename="../gxde-hardware-viewer.py" line="3717" />
-      <location filename="../gxde-hardware-viewer.py" line="3668" />
-      <location filename="../gxde-hardware-viewer.py" line="3650" />
-      <location filename="../gxde-hardware-viewer.py" line="3607" />
-      <location filename="../gxde-hardware-viewer.py" line="3529" />
-      <location filename="../gxde-hardware-viewer.py" line="2570" />
-      <location filename="../gxde-hardware-viewer.py" line="2569" />
-      <location filename="../gxde-hardware-viewer.py" line="2568" />
-      <location filename="../gxde-hardware-viewer.py" line="2538" />
-      <location filename="../gxde-hardware-viewer.py" line="2459" />
-      <location filename="../gxde-hardware-viewer.py" line="2458" />
-      <location filename="../gxde-hardware-viewer.py" line="2131" />
-      <location filename="../gxde-hardware-viewer.py" line="2127" />
-      <location filename="../gxde-hardware-viewer.py" line="2121" />
-      <location filename="../gxde-hardware-viewer.py" line="2120" />
-      <location filename="../gxde-hardware-viewer.py" line="2119" />
-      <location filename="../gxde-hardware-viewer.py" line="1928" />
-      <location filename="../gxde-hardware-viewer.py" line="1628" />
-      <location filename="../gxde-hardware-viewer.py" line="1559" />
-      <location filename="../gxde-hardware-viewer.py" line="1558" />
-      <location filename="../gxde-hardware-viewer.py" line="1557" />
-      <location filename="../gxde-hardware-viewer.py" line="1556" />
-      <location filename="../gxde-hardware-viewer.py" line="1552" />
+      <location filename="../gxde-hardware-viewer.py" line="4401" />
+      <location filename="../gxde-hardware-viewer.py" line="4370" />
+      <location filename="../gxde-hardware-viewer.py" line="4368" />
+      <location filename="../gxde-hardware-viewer.py" line="4151" />
+      <location filename="../gxde-hardware-viewer.py" line="4150" />
+      <location filename="../gxde-hardware-viewer.py" line="4125" />
+      <location filename="../gxde-hardware-viewer.py" line="4076" />
+      <location filename="../gxde-hardware-viewer.py" line="4058" />
+      <location filename="../gxde-hardware-viewer.py" line="4035" />
+      <location filename="../gxde-hardware-viewer.py" line="3884" />
+      <location filename="../gxde-hardware-viewer.py" line="3067" />
+      <location filename="../gxde-hardware-viewer.py" line="3066" />
+      <location filename="../gxde-hardware-viewer.py" line="2852" />
+      <location filename="../gxde-hardware-viewer.py" line="2851" />
+      <location filename="../gxde-hardware-viewer.py" line="2850" />
+      <location filename="../gxde-hardware-viewer.py" line="2822" />
+      <location filename="../gxde-hardware-viewer.py" line="2745" />
+      <location filename="../gxde-hardware-viewer.py" line="2744" />
+      <location filename="../gxde-hardware-viewer.py" line="2421" />
+      <location filename="../gxde-hardware-viewer.py" line="2417" />
+      <location filename="../gxde-hardware-viewer.py" line="2411" />
+      <location filename="../gxde-hardware-viewer.py" line="2410" />
+      <location filename="../gxde-hardware-viewer.py" line="2409" />
+      <location filename="../gxde-hardware-viewer.py" line="2218" />
+      <location filename="../gxde-hardware-viewer.py" line="1893" />
+      <location filename="../gxde-hardware-viewer.py" line="1824" />
+      <location filename="../gxde-hardware-viewer.py" line="1823" />
+      <location filename="../gxde-hardware-viewer.py" line="1822" />
+      <location filename="../gxde-hardware-viewer.py" line="1821" />
+      <location filename="../gxde-hardware-viewer.py" line="1817" />
       <source>Unknown</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1573" />
+      <location filename="../gxde-hardware-viewer.py" line="1838" />
       <source>CPU Info</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3637" />
-      <location filename="../gxde-hardware-viewer.py" line="2321" />
-      <location filename="../gxde-hardware-viewer.py" line="1578" />
+      <location filename="../gxde-hardware-viewer.py" line="4045" />
+      <location filename="../gxde-hardware-viewer.py" line="2606" />
+      <location filename="../gxde-hardware-viewer.py" line="1843" />
       <source>Memory Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1579" />
+      <location filename="../gxde-hardware-viewer.py" line="1844" />
       <source>Total Memory</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1580" />
+      <location filename="../gxde-hardware-viewer.py" line="1845" />
       <source>Used</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1581" />
+      <location filename="../gxde-hardware-viewer.py" line="1846" />
       <source>Free</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1582" />
+      <location filename="../gxde-hardware-viewer.py" line="1847" />
       <source>Available</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1583" />
+      <location filename="../gxde-hardware-viewer.py" line="1848" />
       <source>Cache</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1584" />
+      <location filename="../gxde-hardware-viewer.py" line="1849" />
       <source>Memory Usage</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1585" />
+      <location filename="../gxde-hardware-viewer.py" line="1850" />
       <source>Total Swap</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1586" />
+      <location filename="../gxde-hardware-viewer.py" line="1851" />
       <source>Used Swap</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1587" />
+      <location filename="../gxde-hardware-viewer.py" line="1852" />
       <source>Free Swap</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1588" />
+      <location filename="../gxde-hardware-viewer.py" line="1853" />
       <source>Swap Usage</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3079" />
-      <location filename="../gxde-hardware-viewer.py" line="2392" />
-      <location filename="../gxde-hardware-viewer.py" line="1599" />
+      <location filename="../gxde-hardware-viewer.py" line="3435" />
+      <location filename="../gxde-hardware-viewer.py" line="2682" />
+      <location filename="../gxde-hardware-viewer.py" line="1864" />
       <source>Device</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2392" />
-      <location filename="../gxde-hardware-viewer.py" line="1600" />
+      <location filename="../gxde-hardware-viewer.py" line="2682" />
+      <location filename="../gxde-hardware-viewer.py" line="1865" />
       <source>Mount Point</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2392" />
-      <location filename="../gxde-hardware-viewer.py" line="1601" />
+      <location filename="../gxde-hardware-viewer.py" line="2682" />
+      <location filename="../gxde-hardware-viewer.py" line="1866" />
       <source>File System</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2392" />
-      <location filename="../gxde-hardware-viewer.py" line="1602" />
+      <location filename="../gxde-hardware-viewer.py" line="2682" />
+      <location filename="../gxde-hardware-viewer.py" line="1867" />
       <source>Total Capacity</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2392" />
-      <location filename="../gxde-hardware-viewer.py" line="1603" />
+      <location filename="../gxde-hardware-viewer.py" line="2682" />
+      <location filename="../gxde-hardware-viewer.py" line="1868" />
       <source>Available Space</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1607" />
+      <location filename="../gxde-hardware-viewer.py" line="1872" />
       <source>Disk Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2531" />
-      <location filename="../gxde-hardware-viewer.py" line="2524" />
-      <location filename="../gxde-hardware-viewer.py" line="1622" />
-      <location filename="../gxde-hardware-viewer.py" line="1615" />
+      <location filename="../gxde-hardware-viewer.py" line="2815" />
+      <location filename="../gxde-hardware-viewer.py" line="2808" />
+      <location filename="../gxde-hardware-viewer.py" line="1887" />
+      <location filename="../gxde-hardware-viewer.py" line="1880" />
       <source>Empty</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2540" />
-      <location filename="../gxde-hardware-viewer.py" line="1630" />
+      <location filename="../gxde-hardware-viewer.py" line="2824" />
+      <location filename="../gxde-hardware-viewer.py" line="1895" />
       <source>Connected</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2540" />
-      <location filename="../gxde-hardware-viewer.py" line="1630" />
+      <location filename="../gxde-hardware-viewer.py" line="2824" />
+      <location filename="../gxde-hardware-viewer.py" line="1895" />
       <source>Disconnected</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2557" />
-      <location filename="../gxde-hardware-viewer.py" line="2501" />
-      <location filename="../gxde-hardware-viewer.py" line="1633" />
+      <location filename="../gxde-hardware-viewer.py" line="2841" />
+      <location filename="../gxde-hardware-viewer.py" line="2787" />
+      <location filename="../gxde-hardware-viewer.py" line="1898" />
       <source>Interface Name</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2501" />
-      <location filename="../gxde-hardware-viewer.py" line="1634" />
+      <location filename="../gxde-hardware-viewer.py" line="2787" />
+      <location filename="../gxde-hardware-viewer.py" line="1899" />
       <source>IP Address</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2501" />
-      <location filename="../gxde-hardware-viewer.py" line="1635" />
+      <location filename="../gxde-hardware-viewer.py" line="2787" />
+      <location filename="../gxde-hardware-viewer.py" line="1900" />
       <source>MAC Address</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3820" />
-      <location filename="../gxde-hardware-viewer.py" line="2501" />
-      <location filename="../gxde-hardware-viewer.py" line="1636" />
+      <location filename="../gxde-hardware-viewer.py" line="4228" />
+      <location filename="../gxde-hardware-viewer.py" line="2787" />
+      <location filename="../gxde-hardware-viewer.py" line="1901" />
       <source>Status</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1638" />
+      <location filename="../gxde-hardware-viewer.py" line="1903" />
       <source>Network Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1642" />
+      <location filename="../gxde-hardware-viewer.py" line="1907" />
       <source>Display Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1643" />
+      <location filename="../gxde-hardware-viewer.py" line="1908" />
       <source>Graphics Card</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2649" />
-      <location filename="../gxde-hardware-viewer.py" line="1644" />
+      <location filename="../gxde-hardware-viewer.py" line="2931" />
+      <location filename="../gxde-hardware-viewer.py" line="1909" />
       <source>Resolution</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2650" />
-      <location filename="../gxde-hardware-viewer.py" line="1645" />
+      <location filename="../gxde-hardware-viewer.py" line="2932" />
+      <location filename="../gxde-hardware-viewer.py" line="1910" />
       <source>Color Depth</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2651" />
-      <location filename="../gxde-hardware-viewer.py" line="1646" />
+      <location filename="../gxde-hardware-viewer.py" line="2933" />
+      <location filename="../gxde-hardware-viewer.py" line="1911" />
       <source>Refresh Rate</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1650" />
+      <location filename="../gxde-hardware-viewer.py" line="1915" />
       <source>Motherboard Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1654" />
+      <location filename="../gxde-hardware-viewer.py" line="1919" />
       <source>Optical Drive Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1663" />
+      <location filename="../gxde-hardware-viewer.py" line="1928" />
       <source>Hardware Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1671" />
+      <location filename="../gxde-hardware-viewer.py" line="1936" />
       <source>Export Successful</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1671" />
+      <location filename="../gxde-hardware-viewer.py" line="1936" />
       <source>Hardware information has been successfully exported to:
 {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1674" />
+      <location filename="../gxde-hardware-viewer.py" line="1939" />
       <source>Export Failed</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1674" />
+      <location filename="../gxde-hardware-viewer.py" line="1939" />
       <source>An error occurred while exporting hardware information:
 {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1719" />
+      <location filename="../gxde-hardware-viewer.py" line="1984" />
       <source>Select Background Image</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1721" />
+      <location filename="../gxde-hardware-viewer.py" line="1986" />
       <source>Image Files (*.png *.jpg *.jpeg *.bmp *.gif);;All Files (*)</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1864" />
+      <location filename="../gxde-hardware-viewer.py" line="2154" />
       <source>Unable to get system version</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3223" />
-      <location filename="../gxde-hardware-viewer.py" line="1868" />
+      <location filename="../gxde-hardware-viewer.py" line="3578" />
+      <location filename="../gxde-hardware-viewer.py" line="2158" />
       <source>Failed to retrieve: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1875" />
+      <location filename="../gxde-hardware-viewer.py" line="2165" />
       <source>Unknown system version</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1951" />
+      <location filename="../gxde-hardware-viewer.py" line="2241" />
       <source>Operating System:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1953" />
+      <location filename="../gxde-hardware-viewer.py" line="2243" />
       <source>System Codename:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1956" />
+      <location filename="../gxde-hardware-viewer.py" line="2246" />
       <source>Hostname:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1957" />
+      <location filename="../gxde-hardware-viewer.py" line="2247" />
       <source>Kernel Version:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1958" />
+      <location filename="../gxde-hardware-viewer.py" line="2248" />
       <source>System Architecture:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1962" />
+      <location filename="../gxde-hardware-viewer.py" line="2252" />
       <source>Boot Time:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1965" />
+      <location filename="../gxde-hardware-viewer.py" line="2255" />
       <source>System Overview</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1981" />
+      <location filename="../gxde-hardware-viewer.py" line="2271" />
       <source>Processor:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1981" />
+      <location filename="../gxde-hardware-viewer.py" line="2271" />
       <source>{} ({} cores {} threads)</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2311" />
-      <location filename="../gxde-hardware-viewer.py" line="1982" />
+      <location filename="../gxde-hardware-viewer.py" line="2596" />
+      <location filename="../gxde-hardware-viewer.py" line="2272" />
       <source>Total Memory:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1988" />
+      <location filename="../gxde-hardware-viewer.py" line="2278" />
       <source>Disks: </source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="1991" />
+      <location filename="../gxde-hardware-viewer.py" line="2281" />
       <source>Hardware Overview</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2002" />
+      <location filename="../gxde-hardware-viewer.py" line="2292" />
       <source>Loaded Kernel Modules</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2019" />
+      <location filename="../gxde-hardware-viewer.py" line="2309" />
       <source>Unable to get motherboard information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2126" />
+      <location filename="../gxde-hardware-viewer.py" line="2416" />
       <source>Processor Model:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2128" />
+      <location filename="../gxde-hardware-viewer.py" line="2418" />
       <source>Architecture:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2129" />
+      <location filename="../gxde-hardware-viewer.py" line="2419" />
       <source>Physical Cores:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2130" />
+      <location filename="../gxde-hardware-viewer.py" line="2420" />
       <source>Logical Cores:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2132" />
+      <location filename="../gxde-hardware-viewer.py" line="2422" />
       <source>Current Frequency:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2133" />
+      <location filename="../gxde-hardware-viewer.py" line="2423" />
       <source>Maximum Frequency:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2134" />
+      <location filename="../gxde-hardware-viewer.py" line="2424" />
       <source>Minimum Frequency:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2137" />
+      <location filename="../gxde-hardware-viewer.py" line="2427" />
       <source>Basic Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2183" />
+      <location filename="../gxde-hardware-viewer.py" line="2473" />
       <source>CPU Details</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2201" />
+      <location filename="../gxde-hardware-viewer.py" line="2491" />
       <source>CPU Driver Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2360" />
-      <location filename="../gxde-hardware-viewer.py" line="2312" />
+      <location filename="../gxde-hardware-viewer.py" line="2650" />
+      <location filename="../gxde-hardware-viewer.py" line="2597" />
       <source>Used:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2361" />
-      <location filename="../gxde-hardware-viewer.py" line="2313" />
+      <location filename="../gxde-hardware-viewer.py" line="2651" />
+      <location filename="../gxde-hardware-viewer.py" line="2598" />
       <source>Free:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2314" />
+      <location filename="../gxde-hardware-viewer.py" line="2599" />
       <source>Available:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2315" />
+      <location filename="../gxde-hardware-viewer.py" line="2600" />
       <source>Cache:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2339" />
+      <location filename="../gxde-hardware-viewer.py" line="2629" />
       <source>Memory Hardware &amp; Drivers</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2359" />
+      <location filename="../gxde-hardware-viewer.py" line="2649" />
       <source>Total Swap:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2367" />
+      <location filename="../gxde-hardware-viewer.py" line="2657" />
       <source>Swap Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2377" />
+      <location filename="../gxde-hardware-viewer.py" line="2667" />
       <source>zram Compression Memory</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2427" />
-      <location filename="../gxde-hardware-viewer.py" line="2426" />
+      <location filename="../gxde-hardware-viewer.py" line="2715" />
+      <location filename="../gxde-hardware-viewer.py" line="2714" />
       <source>No Permission</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2437" />
+      <location filename="../gxde-hardware-viewer.py" line="2725" />
       <source>Disk Partitions</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2446" />
+      <location filename="../gxde-hardware-viewer.py" line="2734" />
       <source>Device Name</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2446" />
+      <location filename="../gxde-hardware-viewer.py" line="2734" />
       <source>Model</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2557" />
-      <location filename="../gxde-hardware-viewer.py" line="2446" />
+      <location filename="../gxde-hardware-viewer.py" line="2841" />
+      <location filename="../gxde-hardware-viewer.py" line="2734" />
       <source>Driver Module</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2464" />
+      <location filename="../gxde-hardware-viewer.py" line="2750" />
       <source>Storage Devices &amp; Drivers</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2480" />
+      <location filename="../gxde-hardware-viewer.py" line="2766" />
       <source>Read Count:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2481" />
+      <location filename="../gxde-hardware-viewer.py" line="2767" />
       <source>Write Count:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2482" />
+      <location filename="../gxde-hardware-viewer.py" line="2768" />
       <source>Read Bytes:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2483" />
+      <location filename="../gxde-hardware-viewer.py" line="2769" />
       <source>Write Bytes:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2486" />
+      <location filename="../gxde-hardware-viewer.py" line="2772" />
       <source>Disk I/O Statistics</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2548" />
+      <location filename="../gxde-hardware-viewer.py" line="2832" />
       <source>Network Interfaces</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2557" />
+      <location filename="../gxde-hardware-viewer.py" line="2841" />
       <source>Device Model</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2575" />
+      <location filename="../gxde-hardware-viewer.py" line="2857" />
       <source>Network Devices &amp; Drivers</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2593" />
+      <location filename="../gxde-hardware-viewer.py" line="2875" />
       <source>Bytes Received:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2594" />
+      <location filename="../gxde-hardware-viewer.py" line="2876" />
       <source>Bytes Sent:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2595" />
+      <location filename="../gxde-hardware-viewer.py" line="2877" />
       <source>Packets Received:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2596" />
+      <location filename="../gxde-hardware-viewer.py" line="2878" />
       <source>Packets Sent:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2597" />
+      <location filename="../gxde-hardware-viewer.py" line="2879" />
       <source>Receive Errors:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2598" />
+      <location filename="../gxde-hardware-viewer.py" line="2880" />
       <source>Transmit Errors:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2601" />
+      <location filename="../gxde-hardware-viewer.py" line="2883" />
       <source>Network Traffic Statistics</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2620" />
+      <location filename="../gxde-hardware-viewer.py" line="2902" />
       <source>Graphics Card:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2632" />
+      <location filename="../gxde-hardware-viewer.py" line="2914" />
       <source>Total VRAM:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2633" />
+      <location filename="../gxde-hardware-viewer.py" line="2915" />
       <source>Available VRAM:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2642" />
+      <location filename="../gxde-hardware-viewer.py" line="2924" />
       <source>Graphics Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2648" />
+      <location filename="../gxde-hardware-viewer.py" line="2930" />
       <source>Screen Name</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2667" />
+      <location filename="../gxde-hardware-viewer.py" line="2946" />
       <source>Connected Displays</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2686" />
+      <location filename="../gxde-hardware-viewer.py" line="2965" />
       <source>Display Driver Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2705" />
+      <location filename="../gxde-hardware-viewer.py" line="2984" />
       <source>Audio Output Devices:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2807" />
-      <location filename="../gxde-hardware-viewer.py" line="2791" />
-      <location filename="../gxde-hardware-viewer.py" line="2775" />
-      <location filename="../gxde-hardware-viewer.py" line="2727" />
-      <location filename="../gxde-hardware-viewer.py" line="2712" />
+      <location filename="../gxde-hardware-viewer.py" line="3163" />
+      <location filename="../gxde-hardware-viewer.py" line="3147" />
+      <location filename="../gxde-hardware-viewer.py" line="3131" />
+      <location filename="../gxde-hardware-viewer.py" line="3068" />
+      <location filename="../gxde-hardware-viewer.py" line="3006" />
+      <location filename="../gxde-hardware-viewer.py" line="2991" />
       <source>  - {} (Driver: {})</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2720" />
+      <location filename="../gxde-hardware-viewer.py" line="2999" />
       <source>Audio Input Devices:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2730" />
+      <location filename="../gxde-hardware-viewer.py" line="4243" />
+      <location filename="../gxde-hardware-viewer.py" line="3009" />
+      <source>Microphone status: Unknown</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3016" />
       <source>Audio Devices &amp; Drivers</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2748" />
+      <location filename="../gxde-hardware-viewer.py" line="3034" />
       <source>Audio Driver Details</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2768" />
+      <location filename="../gxde-hardware-viewer.py" line="3051" />
+      <source>Camera Devices:</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3072" />
+      <source>Device: {}</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3077" />
+      <source>ID: {}</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3081" />
+      <source>Bus info: {}</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3083" />
+      <source>Device number: {}</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3085" />
+      <source>USB version: {}</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3087" />
+      <source>Driver version: {}</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3091" />
+      <source>Capabilities: {}</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3094" />
+      <source>Formats: {}</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3096" />
+      <source>No camera detected</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="4274" />
+      <location filename="../gxde-hardware-viewer.py" line="3098" />
+      <source>Camera status: Unknown</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3105" />
+      <source>Camera Devices &amp; Status</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="3124" />
       <source>Keyboard:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2784" />
+      <location filename="../gxde-hardware-viewer.py" line="3140" />
       <source>Mouse:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2800" />
+      <location filename="../gxde-hardware-viewer.py" line="3156" />
       <source>Other Input Devices:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2810" />
+      <location filename="../gxde-hardware-viewer.py" line="3166" />
       <source>Input Devices &amp; Drivers</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2826" />
+      <location filename="../gxde-hardware-viewer.py" line="3182" />
       <source>Unable to get optical drive information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2893" />
+      <location filename="../gxde-hardware-viewer.py" line="3249" />
       <source>⚠️ Warning: This feature will install or update drivers and the kernel.
 Please make sure you know what you are doing!
 It is recommended to back up the system and data first.
@@ -1399,76 +1413,76 @@ It is recommended to back up the system and data first.
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2906" />
+      <location filename="../gxde-hardware-viewer.py" line="3262" />
       <source>Please select the driver you want to install or update:</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2913" />
+      <location filename="../gxde-hardware-viewer.py" line="3269" />
       <source>Please click the 'Check Driver' button to get available driver&amp;driver updates.</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3006" />
-      <location filename="../gxde-hardware-viewer.py" line="2917" />
+      <location filename="../gxde-hardware-viewer.py" line="3362" />
+      <location filename="../gxde-hardware-viewer.py" line="3273" />
       <source>Apply</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2965" />
-      <location filename="../gxde-hardware-viewer.py" line="2947" />
-      <location filename="../gxde-hardware-viewer.py" line="2920" />
+      <location filename="../gxde-hardware-viewer.py" line="3321" />
+      <location filename="../gxde-hardware-viewer.py" line="3303" />
+      <location filename="../gxde-hardware-viewer.py" line="3276" />
       <source>Check Driver</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2935" />
+      <location filename="../gxde-hardware-viewer.py" line="3291" />
       <source>Checking...</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3824" />
-      <location filename="../gxde-hardware-viewer.py" line="2960" />
+      <location filename="../gxde-hardware-viewer.py" line="4232" />
+      <location filename="../gxde-hardware-viewer.py" line="3316" />
       <source>Error</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2970" />
+      <location filename="../gxde-hardware-viewer.py" line="3326" />
       <source>All drivers are already installed and up to date~</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2975" />
+      <location filename="../gxde-hardware-viewer.py" line="3331" />
       <source>[Install] {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2977" />
+      <location filename="../gxde-hardware-viewer.py" line="3333" />
       <source>[Upgrade] {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2995" />
+      <location filename="../gxde-hardware-viewer.py" line="3351" />
       <source>Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="2996" />
+      <location filename="../gxde-hardware-viewer.py" line="3352" />
       <source>Please select the driver or kernel first</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3000" />
+      <location filename="../gxde-hardware-viewer.py" line="3356" />
       <source>Apply...</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3011" />
+      <location filename="../gxde-hardware-viewer.py" line="3367" />
       <source>Restart Required</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3012" />
+      <location filename="../gxde-hardware-viewer.py" line="3368" />
       <source>✅ Driver installation/upgrade completed successfully!
 
 It is strongly recommended to restart your computer to ensure the new drivers and kernel take effect.
@@ -1478,368 +1492,304 @@ Please save all your open documents before restarting the system.</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3071" />
+      <location filename="../gxde-hardware-viewer.py" line="3427" />
       <source>No zram device found</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3080" />
+      <location filename="../gxde-hardware-viewer.py" line="3436" />
       <source>Disk Size</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3081" />
+      <location filename="../gxde-hardware-viewer.py" line="3437" />
       <source>Algorithm</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3082" />
+      <location filename="../gxde-hardware-viewer.py" line="3438" />
       <source>Data Size</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3083" />
+      <location filename="../gxde-hardware-viewer.py" line="3439" />
       <source>Compressed</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3084" />
+      <location filename="../gxde-hardware-viewer.py" line="3440" />
       <source>Memory Used</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3085" />
+      <location filename="../gxde-hardware-viewer.py" line="3441" />
       <source>Compression Ratio</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3154" />
+      <location filename="../gxde-hardware-viewer.py" line="3509" />
       <source>Primary Screen</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3156" />
+      <location filename="../gxde-hardware-viewer.py" line="3511" />
       <source>Screen</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3199" />
+      <location filename="../gxde-hardware-viewer.py" line="3554" />
       <source>Unable to get screen information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3221" />
+      <location filename="../gxde-hardware-viewer.py" line="3576" />
       <source>Unknown CPU Model</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3229" />
+      <location filename="../gxde-hardware-viewer.py" line="3584" />
       <source>Command does not exist, please check if the path is correct</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3233" />
+      <location filename="../gxde-hardware-viewer.py" line="3588" />
       <source>Error getting CPU model: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3305" />
+      <location filename="../gxde-hardware-viewer.py" line="3660" />
       <source>No physical disks found (lsblk may not be available)</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3334" />
+      <location filename="../gxde-hardware-viewer.py" line="3689" />
       <source>Unknown graphics card (no VGA device detected)</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3339" />
+      <location filename="../gxde-hardware-viewer.py" line="3694" />
       <source>Unknown graphics card (please ensure lspci command is available)</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3380" />
+      <location filename="../gxde-hardware-viewer.py" line="3735" />
       <source>Failed to get resolution: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3386" />
+      <location filename="../gxde-hardware-viewer.py" line="3741" />
       <source>Unknown resolution</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3398" />
+      <location filename="../gxde-hardware-viewer.py" line="3753" />
       <source>{} bits</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3409" />
-      <location filename="../gxde-hardware-viewer.py" line="3407" />
+      <location filename="../gxde-hardware-viewer.py" line="3764" />
+      <location filename="../gxde-hardware-viewer.py" line="3762" />
       <source>32 bits</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3527" />
+      <location filename="../gxde-hardware-viewer.py" line="3882" />
       <source>{} days {} hours {} minutes</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3545" />
+      <location filename="../gxde-hardware-viewer.py" line="3900" />
       <source> (only showing the first 10)</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3549" />
+      <location filename="../gxde-hardware-viewer.py" line="3904" />
       <source>Unable to get kernel module information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3566" />
+      <location filename="../gxde-hardware-viewer.py" line="3921" />
       <source>Vendor</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3576" />
-      <location filename="../gxde-hardware-viewer.py" line="3573" />
+      <location filename="../gxde-hardware-viewer.py" line="3931" />
+      <location filename="../gxde-hardware-viewer.py" line="3928" />
       <source>Microcode Version</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3582" />
-      <location filename="../gxde-hardware-viewer.py" line="3580" />
+      <location filename="../gxde-hardware-viewer.py" line="3937" />
+      <location filename="../gxde-hardware-viewer.py" line="3935" />
       <source>Scheduler</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3633" />
-      <location filename="../gxde-hardware-viewer.py" line="3587" />
+      <location filename="../gxde-hardware-viewer.py" line="4041" />
+      <location filename="../gxde-hardware-viewer.py" line="3942" />
       <source>Related Driver Modules</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3923" />
-      <location filename="../gxde-hardware-viewer.py" line="3592" />
+      <location filename="../gxde-hardware-viewer.py" line="4380" />
+      <location filename="../gxde-hardware-viewer.py" line="3947" />
       <source>Driver Information</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3923" />
-      <location filename="../gxde-hardware-viewer.py" line="3637" />
-      <location filename="../gxde-hardware-viewer.py" line="3592" />
+      <location filename="../gxde-hardware-viewer.py" line="4380" />
+      <location filename="../gxde-hardware-viewer.py" line="4045" />
+      <location filename="../gxde-hardware-viewer.py" line="3947" />
       <source>Unable to retrieve</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3607" />
-      <location filename="../gxde-hardware-viewer.py" line="3605" />
+      <location filename="../gxde-hardware-viewer.py" line="4035" />
+      <location filename="../gxde-hardware-viewer.py" line="4033" />
       <source>Memory Controller</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3626" />
-      <location filename="../gxde-hardware-viewer.py" line="3617" />
-      <source>Memory Type</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../gxde-hardware-viewer.py" line="3627" />
-      <location filename="../gxde-hardware-viewer.py" line="3623" />
-      <source>Memory Speed</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../gxde-hardware-viewer.py" line="3627" />
-      <location filename="../gxde-hardware-viewer.py" line="3626" />
-      <source>Requires root privileges to view</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../gxde-hardware-viewer.py" line="3636" />
+      <location filename="../gxde-hardware-viewer.py" line="4044" />
       <source>Failed to get memory hardware information: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3685" />
+      <location filename="../gxde-hardware-viewer.py" line="4093" />
       <source>Failed to get zram information: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3722" />
+      <location filename="../gxde-hardware-viewer.py" line="4130" />
       <source>Failed to get storage device information: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3764" />
+      <location filename="../gxde-hardware-viewer.py" line="4172" />
       <source>Failed to get network device information: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3783" />
+      <location filename="../gxde-hardware-viewer.py" line="4191" />
       <source>OpenGL Vendor</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3785" />
+      <location filename="../gxde-hardware-viewer.py" line="4193" />
       <source>OpenGL Renderer</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3800" />
+      <location filename="../gxde-hardware-viewer.py" line="4208" />
       <source>Graphics Card {} Driver</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3813" />
-      <location filename="../gxde-hardware-viewer.py" line="3809" />
+      <location filename="../gxde-hardware-viewer.py" line="4221" />
+      <location filename="../gxde-hardware-viewer.py" line="4217" />
       <source>Graphics Card {} Driver Version</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3820" />
+      <location filename="../gxde-hardware-viewer.py" line="4228" />
       <source>No display driver information detected</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3824" />
+      <location filename="../gxde-hardware-viewer.py" line="4232" />
       <source>Unable to get display driver information: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3887" />
-      <source>Failed to get audio device information: {}</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../gxde-hardware-viewer.py" line="3891" />
-      <source>Built-in Speakers</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../gxde-hardware-viewer.py" line="3892" />
-      <source>HDMI Audio Output</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../gxde-hardware-viewer.py" line="3895" />
-      <source>Built-in Microphone</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <location filename="../gxde-hardware-viewer.py" line="3896" />
-      <source>Headphone Microphone</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Microphone status: Unknown</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
+      <location filename="../gxde-hardware-viewer.py" line="4245" />
       <source>Microphone status: In use</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <source>Microphone status: Idle</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
+      <location filename="../gxde-hardware-viewer.py" line="4278" />
+      <location filename="../gxde-hardware-viewer.py" line="4247" />
       <source>Processes: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <source>Camera Devices:</source>
+      <location filename="../gxde-hardware-viewer.py" line="4249" />
+      <source>Microphone status: Idle</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <source>Camera Devices &amp; Status</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Device: {}</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>ID: {}</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Bus info: {}</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Device number: {}</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>USB version: {}</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Driver version: {}</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Capabilities: {}</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Formats: {}</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>No camera detected</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
-      <source>Camera status: Unknown</source>
-      <translation type="unfinished" />
-    </message>
-    <message>
+      <location filename="../gxde-hardware-viewer.py" line="4276" />
       <source>Camera status: In use</source>
       <translation type="unfinished" />
     </message>
     <message>
+      <location filename="../gxde-hardware-viewer.py" line="4280" />
       <source>Camera status: Idle</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3913" />
-      <location filename="../gxde-hardware-viewer.py" line="3911" />
-      <location filename="../gxde-hardware-viewer.py" line="3908" />
+      <location filename="../gxde-hardware-viewer.py" line="4344" />
+      <source>Failed to get audio device information: {}</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="4348" />
+      <source>Built-in Speakers</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="4349" />
+      <source>HDMI Audio Output</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="4352" />
+      <source>Built-in Microphone</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="4353" />
+      <source>Headphone Microphone</source>
+      <translation type="unfinished" />
+    </message>
+    <message>
+      <location filename="../gxde-hardware-viewer.py" line="4370" />
+      <location filename="../gxde-hardware-viewer.py" line="4368" />
+      <location filename="../gxde-hardware-viewer.py" line="4365" />
       <source>Audio Service</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3919" />
+      <location filename="../gxde-hardware-viewer.py" line="4376" />
       <source>Kernel Audio Modules</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3922" />
+      <location filename="../gxde-hardware-viewer.py" line="4379" />
       <source>Failed to get audio driver information: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3963" />
+      <location filename="../gxde-hardware-viewer.py" line="4420" />
       <source>Failed to get input device information: {}</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3967" />
+      <location filename="../gxde-hardware-viewer.py" line="4424" />
       <source>Generic USB Keyboard</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3970" />
+      <location filename="../gxde-hardware-viewer.py" line="4427" />
       <source>Generic USB Mouse</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3971" />
+      <location filename="../gxde-hardware-viewer.py" line="4428" />
       <source>Touchpad</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="3974" />
+      <location filename="../gxde-hardware-viewer.py" line="4431" />
       <source>Webcam</source>
       <translation type="unfinished" />
     </message>
@@ -1847,33 +1797,33 @@ Please save all your open documents before restarting the system.</source>
   <context>
     <name>ProgressDialog</name>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4177" />
+      <location filename="../gxde-hardware-viewer.py" line="4634" />
       <source>Update&amp;Install Progress</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4190" />
+      <location filename="../gxde-hardware-viewer.py" line="4647" />
       <source>Close</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4210" />
+      <location filename="../gxde-hardware-viewer.py" line="4667" />
       <source>Please Wait</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4211" />
+      <location filename="../gxde-hardware-viewer.py" line="4668" />
       <source>The installation is still in progress. Please wait until it finishes.</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4229" />
+      <location filename="../gxde-hardware-viewer.py" line="4686" />
       <source>
 ✅ Update successful！</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4231" />
+      <location filename="../gxde-hardware-viewer.py" line="4688" />
       <source>❌ Update failed. Please check the output. If the problem cannot be resolved,please paste the error onto the forum or QQ group.
 forum：https://bbs.spark-app.store/
 QQ group：712629637
@@ -1884,22 +1834,22 @@ QQ group：712629637
   <context>
     <name>UpdateSourceProgressDialog</name>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4119" />
+      <location filename="../gxde-hardware-viewer.py" line="4576" />
       <source>Updating software sources</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4146" />
+      <location filename="../gxde-hardware-viewer.py" line="4603" />
       <source>Please Wait</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4147" />
+      <location filename="../gxde-hardware-viewer.py" line="4604" />
       <source>The operation is still in progress. Please wait until it finishes.</source>
       <translation type="unfinished" />
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4167" />
+      <location filename="../gxde-hardware-viewer.py" line="4624" />
       <source>Failed to update the software source. The operation was canceled or you do not have sufficient permissions.</source>
       <translation type="unfinished" />
     </message>

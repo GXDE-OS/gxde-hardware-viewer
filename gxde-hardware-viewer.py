@@ -17,10 +17,10 @@ from PyQt6.QtWidgets import (QApplication, QMainWindow, QWidget, QScrollArea, QA
                             QHBoxLayout, QListWidget, QListWidgetItem, QStackedWidget,
                             QLabel, QGroupBox, QFormLayout, QTextEdit, QFileDialog, 
                             QTableWidget, QTableWidgetItem, QProgressBar, QFrame,
-                            QPushButton, QMenu, QMessageBox, QAbstractItemView, QDialog, QDialogButtonBox, QToolButton)
+                            QPushButton, QMenu, QMessageBox, QAbstractItemView, QDialog, QDialogButtonBox, QToolButton, QStyleFactory)
 from PyQt6.QtWidgets import QGraphicsDropShadowEffect
 from PyQt6.QtCore import Qt, QTimer, QTranslator, QCoreApplication, QLocale, QThread, pyqtSignal, QProcess, QSettings, QRect, QRectF, QPoint, QEvent, QSize
-from PyQt6.QtGui import QColor, QIcon, QFont, QPainter, QPalette, QPixmap, QFontMetrics, QPainterPath, QPen, QCursor, QGuiApplication
+from PyQt6.QtGui import QColor, QIcon, QFont, QPainter, QPalette, QPixmap, QFontMetrics, QPainterPath, QPen, QCursor, QGuiApplication, QActionGroup
 from enum import Enum
 import dbus
 
@@ -99,6 +99,67 @@ class ThemeColor:
         """转为 Qt 样式表可用的 CSS 颜色字符串（含透明度）"""
         r, g, b, a = color.getRgb()
         return f"rgba({r}, {g}, {b}, {a})"
+
+    @staticmethod
+    def accent(dark: bool = False) -> QColor:
+        """当前主题下的主色：深色背景使用亮变体保证对比度"""
+        return ThemeColor.PRIMARY_LIGHT if dark else ThemeColor.PRIMARY
+
+
+def is_dark_palette(palette=None) -> bool:
+    """根据 Qt 调色板判断当前是否为深色主题。
+
+    统一使用窗口背景色的明度判断，兼容 DTK/chameleon 等不设置
+    QStyleHints::colorScheme 的平台主题。
+    """
+    if palette is None:
+        palette = QApplication.palette()
+    return palette.color(QPalette.ColorRole.Window).lightness() < 128
+
+def build_theme_palette(dark: bool) -> QPalette:
+    """构建强制浅色/深色时使用的完整应用调色板"""
+    palette = QPalette()
+    if dark:
+        colors = {
+            QPalette.ColorRole.Window: "#252525",
+            QPalette.ColorRole.WindowText: "#ffffff",
+            QPalette.ColorRole.Base: "#282828",
+            QPalette.ColorRole.AlternateBase: "#2d2d2d",
+            QPalette.ColorRole.ToolTipBase: "#2d2d2d",
+            QPalette.ColorRole.ToolTipText: "#ffffff",
+            QPalette.ColorRole.Text: "#ffffff",
+            QPalette.ColorRole.Button: "#444444",
+            QPalette.ColorRole.ButtonText: "#ffffff",
+            QPalette.ColorRole.BrightText: "#ffffff",
+            QPalette.ColorRole.Link: ThemeColor.PRIMARY_LIGHT,
+            QPalette.ColorRole.Highlight: ThemeColor.PRIMARY_LIGHT,
+            QPalette.ColorRole.HighlightedText: "#ffffff",
+            QPalette.ColorRole.Mid: "#434343",
+            QPalette.ColorRole.Dark: "#414141",
+            QPalette.ColorRole.Shadow: "#202020",
+        }
+    else:
+        colors = {
+            QPalette.ColorRole.Window: "#f8f8f8",
+            QPalette.ColorRole.WindowText: "#191919",
+            QPalette.ColorRole.Base: "#ffffff",
+            QPalette.ColorRole.AlternateBase: "#f3f3f3",
+            QPalette.ColorRole.ToolTipBase: "#ffffff",
+            QPalette.ColorRole.ToolTipText: "#191919",
+            QPalette.ColorRole.Text: "#191919",
+            QPalette.ColorRole.Button: "#ffffff",
+            QPalette.ColorRole.ButtonText: "#191919",
+            QPalette.ColorRole.BrightText: "#ffffff",
+            QPalette.ColorRole.Link: ThemeColor.PRIMARY,
+            QPalette.ColorRole.Highlight: ThemeColor.PRIMARY,
+            QPalette.ColorRole.HighlightedText: "#ffffff",
+            QPalette.ColorRole.Mid: "#d0d0d0",
+            QPalette.ColorRole.Dark: "#c0c0c0",
+            QPalette.ColorRole.Shadow: "#a0a0a0",
+        }
+    for role, color in colors.items():
+        palette.setColor(role, QColor(color))
+    return palette
 
 def is_wayland_session() -> bool:
     """判断当前是否运行在 Wayland 会话（含通过 XWayland 运行的 Qt 窗口）。
@@ -219,7 +280,14 @@ class TitleBarBtns(QWidget):
         return int(value * self.scaling_factor)
 
     def _is_dark(self) -> bool:
-        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+        return is_dark_palette(self.palette())
+
+    def changeEvent(self, event):
+        if event.type() in (QEvent.Type.ApplicationPaletteChange,
+                            QEvent.Type.PaletteChange,
+                            QEvent.Type.StyleChange):
+            self._refresh_icon()
+        super().changeEvent(event)
 
     def _icon_path(self, state: str) -> str:
         prefix = self._ICON_PREFIX[self.btnType]
@@ -512,7 +580,7 @@ class GXDETitleBar(QWidget):
     # 6. 重载绘制函数
     #    模仿DTK2.0时代的标题栏
     def is_dark_mode(self) -> bool:
-        return self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+        return is_dark_palette(self.palette())
 
     def paintEvent(self, event):
         painter = QPainter(self)
@@ -577,23 +645,6 @@ class CacheManager:
         else:
             self.cache.clear()
 
-def get_gxde_theme():
-    """获取系统主题"""
-    try:
-        result = subprocess.run(
-            ['gsettings', 'get', 'com.deepin.dde.appearance', 'gtk-theme'],
-            capture_output=True, text=True, timeout=2
-        )
-        if result.returncode == 0:
-            theme = result.stdout.strip().strip("'").strip('"')
-            if 'dark' in theme.lower():
-                return 'dark'
-            else:
-                return 'light'
-    except Exception as e:
-        print(f"Failed to get GXDE theme: {e}")
-    return 'light'
-
 class CentralWidget(QWidget):
     """支持背景图片和半透明遮罩的中央部件"""
     def __init__(self, parent=None):
@@ -605,7 +656,6 @@ class CentralWidget(QWidget):
         self.cached_scaled_pixmap = None
         self.cached_size = None
 
-        self.current_theme = get_gxde_theme()
         self.update_overlay_color()
 
     def set_background_image(self, path):
@@ -616,10 +666,18 @@ class CentralWidget(QWidget):
         self.cached_size = None
         self.update()
 
+    def changeEvent(self, event):
+        if event.type() in (QEvent.Type.ApplicationPaletteChange,
+                            QEvent.Type.PaletteChange,
+                            QEvent.Type.StyleChange):
+            self.update_overlay_color()
+            self.update()
+        super().changeEvent(event)
+
     def update_overlay_color(self):
         """根据当前主题设置遮罩颜色"""
-        if self.current_theme == 'dark':
-            self.overlay_color = QColor(0, 0, 0, 125)     
+        if is_dark_palette(self.palette()):
+            self.overlay_color = QColor(0, 0, 0, 125)
         else:
             self.overlay_color = QColor(255, 255, 255, 125)
 
@@ -642,8 +700,7 @@ class CentralWidget(QWidget):
         if self.bg_image_path and os.path.exists(self.bg_image_path):
             painter.fillPath(path, self.palette().color(QPalette.ColorRole.Window))
         else:
-            is_dark = self.palette().color(QPalette.ColorRole.Window).lightness() < 128
-            painter.fillPath(path, QColor("#202020") if is_dark else QColor("#FFFFFF"))
+            painter.fillPath(path, QColor("#202020") if is_dark_palette(self.palette()) else QColor("#FFFFFF"))
 
         if self.bg_image_path and os.path.exists(self.bg_image_path):
             # 获取当前控件的逻辑尺寸
@@ -694,7 +751,7 @@ class WindowBorderOverlay(QWidget):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
         radius = win.corner_radius() if hasattr(win, 'corner_radius') else 0
-        isDark = self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+        isDark = is_dark_palette(self.palette())
         borderColor = QColor(255, 255, 255, 50) if isDark else QColor(0, 0, 0, 25)
         borderRect = QRectF(self.rect()).adjusted(0.5, 0.5, -0.5, -0.5)
         borderPath = QPainterPath()
@@ -816,7 +873,7 @@ class SideBarItem(QWidget):
         icon_size = self.scaled(18)
         icon_text_gap = self.scaled(9)
 
-        is_dark = self.palette().color(QPalette.ColorRole.Window).lightness() < 100
+        is_dark = is_dark_palette(self.palette())
 
         # 规范：选中态仅使用主题色（主色及其透明/亮变体），不使用其他色相
         font = QFont(self.font())
@@ -914,7 +971,7 @@ class SideBar(QWidget):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.RenderHint.Antialiasing)
-        is_dark = self.palette().color(QPalette.ColorRole.Window).lightness() < 128
+        is_dark = is_dark_palette(self.palette())
 
         # 处理窗口圆角
         radius = SettingsUtils().get_window_radius()
@@ -1025,47 +1082,24 @@ class HardwareManager(QMainWindow):
         # 初始化缩放因子
         self.init_scaling_factor()
 
-        self.table_style = f"""
-            QTableWidget {{
-                gridline-color: palette(mid);
-                selection-background-color: palette(highlight);
-                selection-color: palette(highlighted-text);
-                background-color: palette(base);
-                color: palette(text);
-                font-size: {self.scaled(12)}px;
-                border: 1px solid palette(dark);
-                border-radius: {self.scaled(4)}px;
-            }}
-            QHeaderView::section {{
-                background-color: palette(window);
-                color: palette(text);
-                padding: {self.scaled(8)}px;
-                border: 1px solid palette(dark);
-                border-bottom: 2px solid palette(highlight);
-                font-weight: bold;
-                font-size: {self.scaled(12)}px;
-            }}
-            QTableWidget::item {{
-                padding: {self.scaled(6)}px;
-                border-bottom: 1px solid palette(alternate-base);
-                color: palette(text);
-                background-color: transparent;
-            }}
-            QTableWidget::item:selected {{
-                background-color: palette(highlight);
-                color: palette(highlighted-text);
-            }}
-            QTableWidget::item:alternate {{
-                background-color: palette(alternate-base);
-            }}
-            /* 确保在深色主题下有足够的对比度 */
-            QTableWidget::item:hover {{
-                background-color: palette(highlight).lighter(120);
-            }}
-        """
-    
+        # 记住平台样式名（应用样式表后 style() 会变为空的 QStyleSheetStyle 包装）
+        self._base_style_name = QApplication.style().objectName()
+        self._forced_palette_active = False
+        # 加载用户主题偏好（跟随系统 / 浅色 / 深色）
+        self.theme_mode = self._load_theme_mode()
+        self._apply_theme_palette()
+
         # 创建用户界面
         self.initUI()
+
+        # 应用/跟随系统深浅色主题
+        self._refresh_theme()
+        QApplication.styleHints().colorSchemeChanged.connect(self._refresh_theme)
+        # 兜底检测：部分平台主题异步切换调色板且不发送颜色方案信号
+        self._theme_check_timer = QTimer(self)
+        self._theme_check_timer.setInterval(1000)
+        self._theme_check_timer.timeout.connect(self._refresh_theme)
+        self._theme_check_timer.start()
 
         # 启用鼠标拖拽窗口边缘/角落调整大小
         self.init_window_resize()
@@ -1080,6 +1114,146 @@ class HardwareManager(QMainWindow):
         saved_path = settings.value("background/image_path", "")
         if saved_path:
             self.apply_background_image(saved_path)
+
+    _THEME_MODES = ("system", "light", "dark")
+
+    def _load_theme_mode(self) -> str:
+        """读取用户保存的主题模式，默认跟随系统"""
+        mode = QSettings("GXDE", "HardwareViewer").value("appearance/theme_mode", "system")
+        return mode if mode in self._THEME_MODES else "system"
+
+    def _apply_theme_palette(self):
+        """按主题模式设置 QApplication 调色板；跟随系统时交还平台主题管理"""
+        app = QApplication.instance()
+        if app is None:
+            return
+        if self.theme_mode == "system":
+            app.setPalette(QPalette())
+            if getattr(self, "_forced_palette_active", False):
+                # 离开强制模式时重新 polish 原平台样式，使系统主题立即恢复动态调色板
+                if self._base_style_name:
+                    app.setStyle(QStyleFactory.create(self._base_style_name))
+                self._forced_palette_active = False
+        else:
+            app.setPalette(build_theme_palette(self.theme_mode == "dark"))
+            self._forced_palette_active = True
+
+    def _update_theme_menu(self):
+        """同步主题菜单的勾选状态"""
+        for mode, action in getattr(self, "theme_actions", {}).items():
+            action.setChecked(mode == self.theme_mode)
+
+    def set_theme_mode(self, mode: str):
+        """切换主题模式并持久化用户选择"""
+        if mode not in self._THEME_MODES:
+            return
+        self.theme_mode = mode
+        QSettings("GXDE", "HardwareViewer").setValue("appearance/theme_mode", mode)
+        self._apply_theme_palette()
+        self._refresh_theme()
+        self._update_theme_menu()
+
+    def _stylesheet_tokens(self, dark: bool) -> dict:
+        """提供 light.qss / dark.qss 所需的主题色与 DPI 缩放尺寸占位符"""
+        return {
+            "accent": ThemeColor.css(ThemeColor.accent(dark)),
+            "accent_soft": ThemeColor.css(ThemeColor.primary(36 if dark else 25)),
+            "accent_hover_bg": ThemeColor.css(ThemeColor.primary_light(50)) if dark else "palette(highlight)",
+            "accent_hover_text": "#ffffff" if dark else "palette(highlighted-text)",
+            "disabled": "rgba(255, 255, 255, 110)" if dark else "gray",
+            "header_bg": "rgba(255, 255, 255, 20)" if dark else "palette(alternate-base)",
+            "header_border": "rgba(255, 255, 255, 40)" if dark else "palette(mid)",
+            "module_bg": "rgba(255, 255, 255, 16)" if dark else "palette(alternate-base)",
+            "module_border": "rgba(255, 255, 255, 40)" if dark else "palette(mid)",
+            "table_bg": "rgba(255, 255, 255, 12)" if dark else "palette(base)",
+            "table_header_bg": "rgba(255, 255, 255, 20)" if dark else "palette(window)",
+            "table_grid": "rgba(255, 255, 255, 35)" if dark else "palette(mid)",
+            "table_border": "rgba(255, 255, 255, 45)" if dark else "palette(dark)",
+            "table_alt": "rgba(255, 255, 255, 10)" if dark else "palette(alternate-base)",
+            "table_hover": "rgba(255, 255, 255, 28)" if dark else "palette(highlight).lighter(120)",
+            "table_text": "rgba(255, 255, 255, 230)" if dark else "palette(text)",
+            "table_selected_text": "#ffffff" if dark else "palette(highlighted-text)",
+            "about_name_color": "#f0f0f0" if dark else "palette(text)",
+            "about_version_color": "#999999" if dark else "#666666",
+            "about_desc_color": "#c0c0c0" if dark else "#1A1A1A",
+            # 随 DPI 缩放的尺寸
+            "radius_button": self.scaled(6),
+            "pad_button_v": self.scaled(4),
+            "pad_button_h": self.scaled(12),
+            "pad_collapsible_v": self.scaled(10),
+            "pad_collapsible_h": self.scaled(12),
+            "border_width": max(1, self.scaled(1)),
+            "font_module": int(13 * self.scaling_factor),
+            "pad_module_v": self.scaled(6),
+            "pad_module_h": self.scaled(10),
+            "font_table": self.scaled(12),
+            "radius_table": self.scaled(4),
+            "pad_section": self.scaled(8),
+            "pad_item": self.scaled(6),
+            "font_about_name": self.scaled(18),
+            "font_about_version": self.scaled(12),
+            "font_about_link": self.scaled(13),
+            "font_about_desc": self.scaled(11),
+        }
+
+    def _load_stylesheet(self, dark: bool) -> str:
+        """读取 dark.qss / light.qss，替换主题色与缩放占位符"""
+        filename = "dark.qss" if dark else "light.qss"
+        for base in (os.path.dirname(os.path.abspath(__file__)),
+                     "/usr/share/gxde-hardware-viewer"):
+            path = os.path.join(base, filename)
+            if not os.path.exists(path):
+                continue
+            try:
+                with open(path, "r", encoding="utf-8") as f:
+                    content = f.read()
+            except OSError as e:
+                print(f"Failed to read stylesheet {path}: {e}")
+                return ""
+            tokens = self._stylesheet_tokens(dark)
+            return re.sub(
+                r"@([a-zA-Z0-9_]+)@",
+                lambda m: str(tokens.get(m.group(1), m.group(0))),
+                content,
+            )
+        print(f"Stylesheet not found: {filename}")
+        return ""
+
+    def _refresh_theme(self):
+        """在深/浅色主题变化时同步全局样式、图标与自绘控件。
+
+        只通过 QApplication.setStyleSheet 应用 light.qss / dark.qss，
+        不替换 QApplication 调色板，保持平台主题的动态深浅色切换。
+        """
+        if getattr(self, '_theme_refreshing', False):
+            return
+        app = QApplication.instance()
+        # 使用应用级调色板：强制切换时子控件调色板尚有传播延迟
+        dark = is_dark_palette(app.palette() if app else None)
+        app_style = self._load_stylesheet(dark)
+        if (dark == getattr(self, '_is_dark_theme', None)
+                and app_style == (app.styleSheet() if app else "")):
+            return
+
+        self._theme_refreshing = True
+        try:
+            self._is_dark_theme = dark
+            if app is not None:
+                app.setStyleSheet(app_style)
+            central = self.centralWidget()
+            if isinstance(central, CentralWidget):
+                central.update_overlay_color()
+            title_bar = getattr(self, 'gxde_title_bar', None)
+            if title_bar is not None:
+                for btn in title_bar.findChildren(TitleBarBtns):
+                    btn._refresh_icon()
+            self.update()
+            for w in (title_bar, getattr(self, 'sidebar', None),
+                      getattr(self, 'border_overlay', None), central):
+                if w is not None:
+                    w.update()
+        finally:
+            self._theme_refreshing = False
 
     def init_scaling_factor(self):
         """初始化缩放因子，用于适配不同分辨率"""
@@ -1135,6 +1309,10 @@ class HardwareManager(QMainWindow):
             effect.setEnabled(True)
 
     def changeEvent(self, event):
+        if event.type() in (QEvent.Type.ApplicationPaletteChange,
+                            QEvent.Type.PaletteChange,
+                            QEvent.Type.StyleChange):
+            self._refresh_theme()
         if event.type() == QEvent.Type.WindowStateChange:
             self._update_window_shadow()
             title_bar = getattr(self, 'gxde_title_bar', None)
@@ -1464,6 +1642,22 @@ class HardwareManager(QMainWindow):
         background_action.triggered.connect(self.choose_background_image)
         remove_background_action = self.menu.addAction(self.tr("Remove Background"))
         remove_background_action.triggered.connect(self.remove_background_image)
+        # 主题子菜单：浅色 / 深色 / 跟随系统
+        theme_menu = self.menu.addMenu(self.tr("Theme"))
+        theme_group = QActionGroup(self.menu)
+        theme_group.setExclusive(True)
+        self.theme_actions = {}
+        for mode, label in (
+            ("light", self.tr("Light")),
+            ("dark", self.tr("Dark")),
+            ("system", self.tr("Follow System")),
+        ):
+            action = theme_menu.addAction(label)
+            action.setCheckable(True)
+            action.setActionGroup(theme_group)
+            action.triggered.connect(lambda _checked=False, m=mode: self.set_theme_mode(m))
+            self.theme_actions[mode] = action
+        self._update_theme_menu()
         about_action = self.menu.addAction(self.tr("About"))
         about_action.triggered.connect(self.show_about)
         self.gxde_title_bar.menu_button.setMenu(self.menu)
@@ -1901,6 +2095,7 @@ class HardwareManager(QMainWindow):
         vlayout.setSpacing(self.scaled(4))
 
         header = QToolButton()
+        header.setObjectName("CollapsibleHeader")
         header.setText(title)
         header.setCheckable(True)
         header.setChecked(False)
@@ -1911,14 +2106,6 @@ class HardwareManager(QMainWindow):
         font.setBold(True)
         font.setPointSizeF(font.pointSizeF() * self.scaling_factor)
         header.setFont(font)
-        header.setStyleSheet(
-            "QToolButton { text-align: left; padding: %dpx %dpx; "
-            "border: %dpx solid palette(mid); border-radius: 6px; "
-            "background-color: palette(alternate-base); }"
-            "QToolButton:hover { background-color: palette(highlight); "
-            "color: palette(highlighted-text); }"
-            % (self.scaled(10), self.scaled(12), max(1, self.scaled(1)))
-        )
         content_widget.setHidden(True)
 
         def _toggle(checked):
@@ -1940,28 +2127,9 @@ class HardwareManager(QMainWindow):
         - 仅使用主题色：主色描边/文字，悬停主色浅底，按下主色底白字。
         """
         btn = QPushButton(text)
+        btn.setObjectName("PageButton")
         btn.setFixedSize(self.scaled(120), self.scaled(32))
         btn.setCursor(Qt.CursorShape.PointingHandCursor)
-        btn.setStyleSheet(f"""
-            QPushButton {{
-                border: 1px solid {ThemeColor.css(ThemeColor.PRIMARY)};
-                border-radius: {self.scaled(6)}px;
-                padding: {self.scaled(4)}px {self.scaled(12)}px;
-                background: transparent;
-                color: {ThemeColor.css(ThemeColor.PRIMARY)};
-            }}
-            QPushButton:hover {{
-                background: {ThemeColor.css(ThemeColor.primary(25))};
-            }}
-            QPushButton:pressed {{
-                background: {ThemeColor.css(ThemeColor.PRIMARY)};
-                color: white;
-            }}
-            QPushButton:disabled {{
-                border-color: gray;
-                color: gray;
-            }}
-        """)
         return btn
 
     def get_os_version(self):
@@ -2517,8 +2685,6 @@ class HardwareManager(QMainWindow):
         disk_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)  
         disk_table.verticalHeader().setVisible(False) 
 
-        disk_table.setStyleSheet(self.table_style)
-
         # 设置表头高度
         header = disk_table.horizontalHeader()
         header.setMinimumHeight(self.scaled(25))
@@ -2572,8 +2738,6 @@ class HardwareManager(QMainWindow):
         storage_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)  
         storage_table.verticalHeader().setVisible(False) 
 
-        storage_table.setStyleSheet(self.table_style)
-        
         for row, device in enumerate(storage_devices):
             storage_table.setRowHeight(row, self.scaled(25))
             storage_table.setItem(row, 0, QTableWidgetItem(device.get('name', self.tr(''))))
@@ -2625,8 +2789,6 @@ class HardwareManager(QMainWindow):
         net_table.setAlternatingRowColors(True)                    
         net_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)  
         net_table.verticalHeader().setVisible(False) 
-
-        net_table.setStyleSheet(self.table_style)
 
         # 设置表头高度
         header = net_table.horizontalHeader()
@@ -2683,8 +2845,6 @@ class HardwareManager(QMainWindow):
         net_driver_table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
         net_driver_table.verticalHeader().setVisible(False)
 
-        net_driver_table.setStyleSheet(self.table_style)
-        
         for row, device in enumerate(net_devices):
             net_driver_table.setRowHeight(row, self.scaled(25))
             net_driver_table.setItem(row, 0, QTableWidgetItem(device.get('interface', self.tr('Unknown'))))
@@ -2772,9 +2932,6 @@ class HardwareManager(QMainWindow):
             self.tr("Color Depth"), 
             self.tr("Refresh Rate")
         ])
-        
-        # 设置表格样式 - 支持深色主题
-        self.screens_table.setStyleSheet(self.table_style)
         
         # 设置表格属性
         self.screens_table.setAlternatingRowColors(True)
@@ -3287,8 +3444,7 @@ class HardwareManager(QMainWindow):
             table.setAlternatingRowColors(True)
             table.setSelectionBehavior(QTableWidget.SelectionBehavior.SelectRows)
             table.verticalHeader().setVisible(False)
-            table.setStyleSheet(self.table_style)
-            
+
             header = table.horizontalHeader()
             header.setMinimumHeight(self.scaled(25))
             header.setStretchLastSection(True)
@@ -3847,12 +4003,7 @@ class HardwareManager(QMainWindow):
                 vlayout.addWidget(sep)
 
             head = QLabel(f"{self._mem_tr('Memory Modules')} {idx}")
-            head.setStyleSheet(
-                "font-weight: bold; font-size: %dpx; padding: %dpx %dpx; "
-                "border: %dpx solid palette(mid); border-radius: 6px; "
-                "background-color: palette(alternate-base);"
-                % (int(13 * self.scaling_factor), self.scaled(6), self.scaled(10), max(1, self.scaled(1)))
-            )
+            head.setObjectName("MemoryModuleHeader")
             vlayout.addWidget(head)
 
             rows = []
@@ -4558,7 +4709,7 @@ class AboutDialogContainer(QWidget):
         path.addRoundedRect(QRectF(self.rect()), self._radius, self._radius)
 
         # 对应 DAboutDialog 的半透明背景与细边框
-        if self.palette().color(QPalette.ColorRole.Window).lightness() < 128:
+        if is_dark_palette(self.palette()):
             painter.fillPath(path, QColor(30, 31, 35, 219))   # rgba(30,31,35,0.86)
             border_color = QColor(255, 255, 255, 15)
         else:
@@ -4613,32 +4764,6 @@ class AboutDialog(QDialog):
             container.setGraphicsEffect(shadow)
         outer.addWidget(container)
 
-        # 主题相关配色（对应 DAboutDialog 的亮/暗色主题）
-        is_dark = self.palette().color(QPalette.ColorRole.Window).lightness() < 128
-        # 规范：链接仅使用主题色（深色背景下用主色亮变体保证对比度）
-        link_color = ThemeColor.css(ThemeColor.PRIMARY_LIGHT if is_dark else ThemeColor.PRIMARY)
-        desc_color = "#c0c0c0" if is_dark else "#1A1A1A"
-        version_color = "#999999" if is_dark else "#666666"
-        name_style = f"color: #f0f0f0;" if is_dark else ""
-
-        container.setStyleSheet(f"""
-            QLabel#ProductNameLabel {{
-                font-size: {self.scaled(18)}px; {name_style}
-            }}
-            QLabel#VersionLabel {{
-                font-size: {self.scaled(12)}px; color: {version_color};
-            }}
-            QLabel#WebsiteLabel {{
-                font-size: {self.scaled(13)}px; color: {link_color};
-            }}
-            QLabel#AcknowledgementLabel {{
-                font-size: {self.scaled(13)}px; color: {link_color};
-            }}
-            QLabel#DescriptionLabel {{
-                font-size: {self.scaled(11)}px; color: {desc_color};
-            }}
-        """)
-
         # 主布局：对应 DAboutDialog 的 mainLayout（spacing 0，逐项手工间隔）
         main = QVBoxLayout(container)
         main.setContentsMargins(
@@ -4688,6 +4813,7 @@ class AboutDialog(QDialog):
         website_label = QLabel(
             "<a href='https://www.gxde.top' style='text-decoration: none;'>www.gxde.top</a>"
         )
+        self.website_label = website_label
         website_label.setObjectName("WebsiteLabel")
         website_label.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)
         website_label.setFixedHeight(self.scaled(24))
@@ -4699,6 +4825,7 @@ class AboutDialog(QDialog):
         ack_label = QLabel(
             f"<a href='#' style='text-decoration: none;'>{self.tr('Acknowledgments')}</a>"
         )
+        self.ack_label = ack_label
         ack_label.setObjectName("AcknowledgementLabel")
         ack_label.setContextMenuPolicy(Qt.ContextMenuPolicy.NoContextMenu)
         ack_label.setFixedHeight(self.scaled(24))
@@ -4717,6 +4844,7 @@ class AboutDialog(QDialog):
         main.addWidget(desc_label, alignment=Qt.AlignmentFlag.AlignHCenter)
 
         self.setFixedWidth(self.scaled(400))
+        self._apply_theme_style()
 
         # 支持鼠标拖动移动窗口（无边框对话框需要自行实现）
         self._drag_start = None
@@ -4726,8 +4854,31 @@ class AboutDialog(QDialog):
         for w in container.findChildren(QWidget):
             w.installEventFilter(self)
 
+    def _apply_theme_style(self):
+        """更新关于窗口富文本链接的主题色（其余文字配色由 QSS 文件提供）"""
+        is_dark = is_dark_palette(QApplication.palette())
+        link_color = ThemeColor.css(ThemeColor.accent(is_dark))
+        # 富文本链接需在 HTML 中显式指定颜色，才能覆盖系统默认链接色
+        website_label = getattr(self, 'website_label', None)
+        if website_label is not None:
+            website_label.setText(
+                f"<a href='https://www.gxde.top' style='color: {link_color}; text-decoration: none;'>www.gxde.top</a>"
+            )
+        ack_label = getattr(self, 'ack_label', None)
+        if ack_label is not None:
+            ack_label.setText(
+                f"<a href='#' style='color: {link_color}; text-decoration: none;'>{self.tr('Acknowledgments')}</a>"
+            )
+
     def scaled(self, value):
         return int(value * self.scaling_factor)
+
+    def changeEvent(self, event):
+        if event.type() in (QEvent.Type.ApplicationPaletteChange,
+                            QEvent.Type.PaletteChange,
+                            QEvent.Type.StyleChange):
+            self._apply_theme_style()
+        super().changeEvent(event)
 
     def _is_close_button(self, widget):
         """判断控件是否属于右上角关闭按钮（拖动需排除按钮）"""
@@ -4850,12 +5001,8 @@ if __name__ == "__main__":
 
 
     
-    palette = QPalette()
-
-    palette.setColor(QPalette.ColorRole.Highlight, ThemeColor.PRIMARY)
-
-    app.setPalette(palette)
-
+    # 不覆盖 QApplication 调色板：由系统/平台主题（DTK chameleon 等）
+    # 提供深浅色配色，品牌强调色通过样式表叠加，支持运行中动态切换主题
     window = HardwareManager()
     window.show()
     

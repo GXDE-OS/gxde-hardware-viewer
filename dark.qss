@@ -1,0 +1,107 @@
+/* GXDE Hardware Viewer —— 暗黑主题样式
+ * 以 @名称@ 形式书写占位符，运行时替换为主题色与随 DPI 缩放的尺寸。
+ */
+
+/* 文本选中态（深色背景使用主色亮变体保证对比度） */
+QWidget {
+    selection-background-color: @accent@;
+    selection-color: #ffffff;
+}
+
+/* 页面标准按钮 */
+QPushButton#PageButton {
+    border: 1px solid @accent@;
+    border-radius: @radius_button@px;
+    padding: @pad_button_v@px @pad_button_h@px;
+    background: transparent;
+    color: @accent@;
+}
+QPushButton#PageButton:hover {
+    background: @accent_soft@;
+}
+QPushButton#PageButton:pressed {
+    background: @accent@;
+    color: #ffffff;
+}
+QPushButton#PageButton:disabled {
+    border-color: @disabled@;
+    color: @disabled@;
+}
+
+/* 折叠分组标题 */
+QToolButton#CollapsibleHeader {
+    text-align: left;
+    padding: @pad_collapsible_v@px @pad_collapsible_h@px;
+    border: @border_width@px solid @header_border@;
+    border-radius: 6px;
+    background-color: @header_bg@;
+}
+QToolButton#CollapsibleHeader:hover {
+    background-color: @accent_hover_bg@;
+    color: @accent_hover_text@;
+}
+
+/* 内存模块标题 */
+QLabel#MemoryModuleHeader {
+    font-weight: bold;
+    font-size: @font_module@px;
+    padding: @pad_module_v@px @pad_module_h@px;
+    border: @border_width@px solid @module_border@;
+    border-radius: 6px;
+    background-color: @module_bg@;
+}
+
+/* 硬件信息表格 */
+QTableWidget {
+    gridline-color: @table_grid@;
+    selection-background-color: @accent@;
+    selection-color: @table_selected_text@;
+    background-color: @table_bg@;
+    color: @table_text@;
+    font-size: @font_table@px;
+    border: 1px solid @table_border@;
+    border-radius: @radius_table@px;
+}
+QHeaderView::section {
+    background-color: @table_header_bg@;
+    color: @table_text@;
+    padding: @pad_section@px;
+    border: 1px solid @table_border@;
+    border-bottom: 2px solid @accent@;
+    font-weight: bold;
+    font-size: @font_table@px;
+}
+QTableWidget::item {
+    padding: @pad_item@px;
+    border-bottom: 1px solid @table_alt@;
+    color: @table_text@;
+    background-color: transparent;
+}
+QTableWidget::item:alternate {
+    background-color: @table_alt@;
+}
+QTableWidget::item:hover {
+    background-color: @table_hover@;
+}
+QTableWidget::item:selected {
+    background-color: @accent@;
+    color: @table_selected_text@;
+}
+
+/* 关于对话框文字 */
+QLabel#ProductNameLabel {
+    font-size: @font_about_name@px;
+    color: @about_name_color@;
+}
+QLabel#VersionLabel {
+    font-size: @font_about_version@px;
+    color: @about_version_color@;
+}
+QLabel#WebsiteLabel, QLabel#AcknowledgementLabel {
+    font-size: @font_about_link@px;
+    color: @accent@;
+}
+QLabel#DescriptionLabel {
+    font-size: @font_about_desc@px;
+    color: @about_desc_color@;
+}
