@@ -4515,25 +4515,31 @@ class DriverChecker(QThread):
         except Exception:
             return []
 
-    def detect_jm7_gpu(self):
-        """通过 lspci 检测是否存在景嘉微 JM7 系列显卡（如 JM7200/JM7201）"""
+    def detect_jingjia_gpu(self):
+        """通过 lspci 检测景嘉微显卡系列，返回检测到的系列集合（如 jm7、jm9）"""
+        series = set()
         try:
             result = subprocess.run(
                 ['lspci', '-nn'],
                 capture_output=True, text=True, timeout=30
             )
             if result.returncode != 0:
-                return False
-            jm7_model = re.compile(r'jm7\d{3}', re.IGNORECASE)
-            jm7_pci_id = re.compile(r'\[0731:72[0-9a-f]{2}\]', re.IGNORECASE)
+                return series
+            patterns = {
+                'jm7': (re.compile(r'jm7\d{3}', re.IGNORECASE),
+                        re.compile(r'\[0731:72[0-9a-f]{2}\]', re.IGNORECASE)),
+                'jm9': (re.compile(r'jm9\d{3}', re.IGNORECASE),
+                        re.compile(r'\[0731:9[0-9a-f]{3}\]', re.IGNORECASE)),
+            }
             for line in result.stdout.splitlines():
                 if not any(k in line for k in ('VGA compatible controller', 'Display controller', '3D controller')):
                     continue
-                if jm7_model.search(line) or jm7_pci_id.search(line):
-                    return True
-            return False
+                for name, (model_re, pci_re) in patterns.items():
+                    if model_re.search(line) or pci_re.search(line):
+                        series.add(name)
+            return series
         except Exception:
-            return False
+            return series
 
     def run(self):
         try:
@@ -4552,7 +4558,7 @@ class DriverChecker(QThread):
                     pkg = match.group(1)
                     packages.append(pkg)
             # 3. 过滤出驱动/内核相关的包
-            keywords = ['linux', 'nvidia', 'firmware', 'microcode', 'bluez', 'broadcom', 'mwv206']
+            keywords = ['linux', 'nvidia', 'firmware', 'microcode', 'bluez', 'broadcom', 'mwv206', 'mwv207']
             exclude_pkgs = ['linuxqq']
             driver_pkgs = [p for p in packages if any(k in p for k in keywords) and not any(ex in p for ex in exclude_pkgs)]
             # 新增对博通网卡的特别支持
@@ -4573,11 +4579,16 @@ class DriverChecker(QThread):
                 # 未安装但显卡存在时，作为安装项加入
                 if not self.is_pkg_installed(pkg) and pkg not in driver_pkgs:
                     driver_pkgs.append(pkg)
-            # 新增对景嘉微 JM7 系列显卡的特别支持：从 apt 源安装 mwv206-dkms
-            if self.detect_jm7_gpu():
-                jm7_pkg = 'mwv206-dkms'
-                if not self.is_pkg_installed(jm7_pkg) and jm7_pkg not in driver_pkgs:
-                    driver_pkgs.append(jm7_pkg)
+            # 新增对景嘉微显卡的特别支持：从 apt 源安装对应驱动
+            jingjia_series = self.detect_jingjia_gpu()
+            jingjia_pkgs = []
+            if 'jm7' in jingjia_series:
+                jingjia_pkgs.append('mwv206-dkms')
+            if 'jm9' in jingjia_series:
+                jingjia_pkgs.append('mwv207-dev')
+            for pkg in jingjia_pkgs:
+                if not self.is_pkg_installed(pkg) and pkg not in driver_pkgs:
+                    driver_pkgs.append(pkg)
 
             result_list = []
             for pkg in driver_pkgs:
