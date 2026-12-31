@@ -4515,6 +4515,26 @@ class DriverChecker(QThread):
         except Exception:
             return []
 
+    def detect_jm7_gpu(self):
+        """通过 lspci 检测是否存在景嘉微 JM7 系列显卡（如 JM7200/JM7201）"""
+        try:
+            result = subprocess.run(
+                ['lspci', '-nn'],
+                capture_output=True, text=True, timeout=30
+            )
+            if result.returncode != 0:
+                return False
+            jm7_model = re.compile(r'jm7\d{3}', re.IGNORECASE)
+            jm7_pci_id = re.compile(r'\[0731:72[0-9a-f]{2}\]', re.IGNORECASE)
+            for line in result.stdout.splitlines():
+                if not any(k in line for k in ('VGA compatible controller', 'Display controller', '3D controller')):
+                    continue
+                if jm7_model.search(line) or jm7_pci_id.search(line):
+                    return True
+            return False
+        except Exception:
+            return False
+
     def run(self):
         try:
             # 获取可升级包列表
@@ -4532,7 +4552,7 @@ class DriverChecker(QThread):
                     pkg = match.group(1)
                     packages.append(pkg)
             # 3. 过滤出驱动/内核相关的包
-            keywords = ['linux', 'nvidia', 'firmware', 'microcode', 'bluez', 'broadcom']
+            keywords = ['linux', 'nvidia', 'firmware', 'microcode', 'bluez', 'broadcom', 'mwv206']
             exclude_pkgs = ['linuxqq']
             driver_pkgs = [p for p in packages if any(k in p for k in keywords) and not any(ex in p for ex in exclude_pkgs)]
             # 新增对博通网卡的特别支持
@@ -4553,6 +4573,11 @@ class DriverChecker(QThread):
                 # 未安装但显卡存在时，作为安装项加入
                 if not self.is_pkg_installed(pkg) and pkg not in driver_pkgs:
                     driver_pkgs.append(pkg)
+            # 新增对景嘉微 JM7 系列显卡的特别支持：从 apt 源安装 mwv206-dkms
+            if self.detect_jm7_gpu():
+                jm7_pkg = 'mwv206-dkms'
+                if not self.is_pkg_installed(jm7_pkg) and jm7_pkg not in driver_pkgs:
+                    driver_pkgs.append(jm7_pkg)
 
             result_list = []
             for pkg in driver_pkgs:

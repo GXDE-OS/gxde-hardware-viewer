@@ -4,29 +4,29 @@
   <context>
     <name>AboutDialog</name>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4728" />
+      <location filename="../gxde-hardware-viewer.py" line="4753" />
       <source>About GXDE Hardware Viewer</source>
       <translation>关于 GXDE 硬件查看器</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4787" />
+      <location filename="../gxde-hardware-viewer.py" line="4812" />
       <source>GXDE Hardware Viewer</source>
       <translation>GXDE 硬件查看器</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4793" />
+      <location filename="../gxde-hardware-viewer.py" line="4818" />
       <source>Version: </source>
       <translation>版本: </translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4954" />
-      <location filename="../gxde-hardware-viewer.py" line="4870" />
-      <location filename="../gxde-hardware-viewer.py" line="4826" />
+      <location filename="../gxde-hardware-viewer.py" line="4979" />
+      <location filename="../gxde-hardware-viewer.py" line="4895" />
+      <location filename="../gxde-hardware-viewer.py" line="4851" />
       <source>Acknowledgments</source>
       <translation>鸣谢</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4838" />
+      <location filename="../gxde-hardware-viewer.py" line="4863" />
       <source>
         GXDE Hardware Manager is a lightweight hardware information viewer specifically designed for the GXDE desktop environment
         </source>
@@ -35,7 +35,7 @@
         </translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4955" />
+      <location filename="../gxde-hardware-viewer.py" line="4980" />
       <source>Thanks to all the open source software we've used and to you who are using it now</source>
       <translation>感谢所有使用过的开源软件和正在使用的你</translation>
     </message>
@@ -527,7 +527,7 @@
   <context>
     <name>DriverChecker</name>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4567" />
+      <location filename="../gxde-hardware-viewer.py" line="4592" />
       <source>DriverChecker error: {}</source>
       <translation>驱动检查错误：{}</translation>
     </message>
@@ -2002,34 +2002,34 @@ It is recommended to back up the system and data first.
   <context>
     <name>ProgressDialog</name>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4634" />
+      <location filename="../gxde-hardware-viewer.py" line="4659" />
       <source>Update&amp;Install Progress</source>
       <translation>更新和安装进度</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4647" />
+      <location filename="../gxde-hardware-viewer.py" line="4672" />
       <source>Close</source>
       <translation>关闭</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4667" />
+      <location filename="../gxde-hardware-viewer.py" line="4692" />
       <source>Please Wait</source>
       <translation>请稍等</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4668" />
+      <location filename="../gxde-hardware-viewer.py" line="4693" />
       <source>The installation is still in progress. Please wait until it finishes.</source>
       <translation>正在安装驱动。请等待安装完成呐。</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4686" />
+      <location filename="../gxde-hardware-viewer.py" line="4711" />
       <source>
 ✅ Update successful！</source>
       <translation>
 ✅ 升级成功！</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4688" />
+      <location filename="../gxde-hardware-viewer.py" line="4713" />
       <source>❌ Update failed. Please check the output. If the problem cannot be resolved,please paste the error onto the forum or QQ group.
 forum：https://bbs.spark-app.store/
 QQ group：712629637
@@ -2070,22 +2070,22 @@ QQ群：712629637
   <context>
     <name>UpdateSourceProgressDialog</name>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4576" />
+      <location filename="../gxde-hardware-viewer.py" line="4601" />
       <source>Updating software sources</source>
       <translation>更新软件源</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4603" />
+      <location filename="../gxde-hardware-viewer.py" line="4628" />
       <source>Please Wait</source>
       <translation>请稍等</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4604" />
+      <location filename="../gxde-hardware-viewer.py" line="4629" />
       <source>The operation is still in progress. Please wait until it finishes.</source>
       <translation>操作仍在进行中。请等待完成呐。</translation>
     </message>
     <message>
-      <location filename="../gxde-hardware-viewer.py" line="4624" />
+      <location filename="../gxde-hardware-viewer.py" line="4649" />
       <source>Failed to update the software source. The operation was canceled or you do not have sufficient permissions.</source>
       <translation>更新软件源失败。操作已取消或您没有足够的权限。</translation>
     </message>
